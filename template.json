@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "terrace",
+  "name": "Uivaro Terrace",
+  "version": "0.1.0",
+  "frameworks": [
+    "nextjs",
+    "react-vite"
+  ],
+  "uiDirectory": "packages/ui/src",
+  "entry": "App.tsx",
+  "dependencies": {
+    "motion": "15.0.2"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "license": "MIT",
+  "backend": "dflow-api-v1",
+  "demoDefault": true
+}
