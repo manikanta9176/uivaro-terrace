@@ -1,0 +1,15 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {render,site,pages,metadata,schema} from '../.prerender/render.js';
+const dist=path.resolve(process.env.UIVARO_OUTPUT_DIR||'dist');const base=(process.env.UIVARO_ASSET_BASE||'/').replace(/\/$/,'');
+const shell=await fs.readFile(path.join(dist,'index.html'),'utf8');
+const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+for(const route of ['/',...pages.map(p=>p.path)]){
+ const m=metadata(route);const tags=`<title>${escape(m.title)}</title><meta name="description" content="${escape(m.description)}"><meta name="robots" content="${m.index?'index,follow':'noindex,follow'}"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="canonical" href="${m.canonical}"><meta property="og:type" content="website"><meta property="og:title" content="${escape(m.title)}"><meta property="og:description" content="${escape(m.description)}"><meta property="og:url" content="${m.canonical}"><meta property="og:site_name" content="${escape(site.name)}"><meta property="og:image" content="${m.image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escape(site.name)} template by Uivaro"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(m.title)}"><meta name="twitter:description" content="${escape(m.description)}"><meta name="twitter:image" content="${m.image}"><link rel="icon" href="${base}/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${base}/apple-touch-icon.png"><link rel="manifest" href="${base}/site.webmanifest"><script type="application/ld+json">${JSON.stringify(schema()).replaceAll('<','\\u003c')}</script>`;
+ let html=shell.replace(/<title>.*?<\/title>/s,'').replace(/<meta name="description"[^>]*>/,'').replace('</head>',tags+'</head>').replace('<div id="root"></div>',`<div id="root">${render(route,base)}</div>`);
+ const file=route==='/'?'index.html':route==='/404'?'404.html':route.slice(1)+'/index.html';await fs.mkdir(path.dirname(path.join(dist,file)),{recursive:true});await fs.writeFile(path.join(dist,file),html);
+}
+const publicRoutes=['/',...pages.filter(p=>metadata(p.path).index).map(p=>p.path)];
+await fs.writeFile(path.join(dist,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+publicRoutes.map(p=>`<url><loc>${escape(new URL(p,site.url).href)}</loc></url>`).join('')+'</urlset>');
+await fs.writeFile(path.join(dist,'robots.txt'),`User-agent: *\nAllow: /\nDisallow: /account/\nDisallow: /auth/\nDisallow: /api/\nSitemap: ${site.url}/sitemap.xml\n`);
+console.log(`Prerendered ${pages.length+1} routes for ${site.name}`);

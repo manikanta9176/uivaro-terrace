@@ -1,0 +1,8 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {createDflowAccountAdapter,createHttpAccountAdapter} from '../packages/ui/src/account-adapter.ts';
+test('dflow account actions use the documented methods and payloads',async()=>{
+ const original=globalThis.fetch;const calls=[];globalThis.fetch=async(url,init)=>{calls.push({url,method:init.method,body:init.body?JSON.parse(init.body):undefined});return new Response(JSON.stringify({name:'Demo',items:[]}),{status:200})};
+ try{const a=createDflowAccountAdapter();await a.call('saveProfile',{name:'Demo',preferences:{theme:'dark'}});await a.call('sessions');await a.call('revokeSession',{id:'ses/demo'});await a.call('mfaDisable',{code:'123456'});assert.equal(calls[0].url,'/api/v1/me');assert.equal(calls[0].method,'PATCH');assert.equal(calls[1].method,'GET');assert.equal(calls[2].url,'/api/v1/sessions/ses%2Fdemo');assert.equal(calls[3].method,'DELETE');assert.deepEqual(calls[3].body,{code:'123456'});assert.equal(a.capabilities.deleteAccount,false);assert.equal(a.capabilities.billing,false)}finally{globalThis.fetch=original}
+});
+test('connected errors surface without silently using demo data',async()=>{const original=globalThis.fetch;globalThis.fetch=async()=>new Response(JSON.stringify({error:{message:'Permission denied'}}),{status:403});try{await assert.rejects(createDflowAccountAdapter().call('profile'),/Permission denied/)}finally{globalThis.fetch=original}});
+test('generic HTTP adapter rejects cross-origin destinations',()=>{assert.throws(()=>createHttpAccountAdapter('https://example.com'),/same-origin/);assert.throws(()=>createHttpAccountAdapter('/api/../elsewhere'),/same-origin/)});

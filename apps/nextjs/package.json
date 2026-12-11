@@ -1,11 +1,11 @@
 {
   "name": "@uivaro/terrace-nextjs",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build --webpack",
+    "build": "node scripts/site-assets.mjs && next build --webpack",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -19,5 +19,8 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@types/node": "^24.0.0"
+  },
+  "engines": {
+    "node": ">=24.0.0"
   }
 }

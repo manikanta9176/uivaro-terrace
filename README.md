@@ -4,7 +4,7 @@ An original infrastructure dashboard with demo mode and a server-side dflow API 
 
 ## Run
 
-Node.js 22.12+ required.
+Node.js 24+ required.
 
 ```sh
 npm install
@@ -22,7 +22,7 @@ Projects and environment selection; architecture graph with zoom and resource in
 
 ## Connect to dflow
 
-See [INTEGRATION.md](INTEGRATION.md). Set `DFLOW_API_URL`, `UIVARO_SESSION_SECRET`, and `UIVARO_PUBLIC_ORIGIN` on the server, then use **Connect workspace**. Password sign-in and authenticator/recovery-code challenges are supported. Cookies are encrypted, HttpOnly, same-site, host-only, and Secure over HTTPS. Credentials never enter frontend build variables or browser storage.
+See [INTEGRATION.md](INTEGRATION.md). Set `DFLOW_API_URL`, `UIVARO_SESSION_SECRET`, and `UIVARO_PUBLIC_ORIGIN` on the server, explicitly set `UIVARO_DEMO_ONLY=false` and `site.demoOnly=false` in your own installation, then use **Connect workspace**. Public previews keep the demo locks enabled. Password sign-in and authenticator/recovery-code challenges are supported. Cookies are encrypted, HttpOnly, same-site, host-only, and Secure over HTTPS. Credentials never enter frontend build variables or browser storage.
 
 The adapter uses dflow API v1 contracts inspected at source revision `13d879a684189bd5270f7bf87cd1b5f701feef93`. This is an original client implementation; no private control-plane implementation or credentials are included. Connected behavior is verified against contract fixtures, not a real production account.
 
@@ -39,3 +39,7 @@ This is a frontend and API bridge, not a deployment control plane. dflow remains
 ## License
 
 MIT. Demo names, application data and operational history are illustrative. No affiliation with Railway, Dokploy, or their respective owners is implied.
+
+## Complete-page edition (v0.2.0)
+
+See [production setup](PRODUCTION.md), [account adapter contract](ACCOUNT-ADAPTER.md), and [route manifest](template.manifest.json). The UI now includes clean routes, complete account/auth/policy/help pages, page metadata, social previews and agent discovery documents. Public deployments remain in demo mode.

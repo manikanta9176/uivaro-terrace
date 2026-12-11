@@ -1,0 +1,44 @@
+# Terrace
+
+> Terrace is a complete, responsive Uivaro UI template with account, authentication, security and policy pages. Available for Next.js and React + Vite.
+
+Mode: public demo; no real account or infrastructure operations
+
+- [Documentation](https://terrace.manikanta.net/docs)
+- [Route catalog](https://terrace.manikanta.net/route-catalog.json)
+- [Privacy](https://terrace.manikanta.net/legal/privacy)
+- [Source](https://github.com/manikanta9176/uivaro-terrace)
+
+Start with AGENTS.md and template.manifest.json. Never place credentials in public configuration.
+
+## Routes
+- /: Terrace
+- /auth/sign-in: Welcome back
+- /auth/sign-up: Make yourself at home
+- /auth/forgot-password: Find your way back
+- /auth/reset-password: A fresh start
+- /auth/verify-email: Verify your email
+- /auth/two-factor: One more check
+- /account/profile: Your profile
+- /account/security: Sign-in & security
+- /account/sessions: Your sessions
+- /account/notifications: Notifications
+- /account/billing: Plan & billing
+- /account/data: Your data
+- /legal/privacy: Privacy
+- /legal/terms: Terms of use
+- /legal/cookies: Cookies & storage
+- /legal/acceptable-use: Acceptable use
+- /security: Built with care
+- /help: A little guidance
+- /docs: Make it yours
+- /status: Service status
+- /404: A little off the path
+- /architecture: Architecture
+- /databases: Databases
+- /deployments: Deployments
+- /domains: Domains
+- /logs: Logs
+- /services: Services
+- /settings: Settings
+- /variables: Variables

@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "id": "terrace",
+  "version": "0.2.0",
+  "frameworks": [
+    "nextjs",
+    "react-vite"
+  ],
+  "siteConfig": "packages/ui/src/site.config.json",
+  "entry": "packages/ui/src/App.tsx",
+  "routes": [
+    {
+      "path": "/",
+      "title": "Terrace",
+      "group": "home"
+    },
+    {
+      "path": "/auth/sign-in",
+      "title": "Welcome back",
+      "group": "auth"
+    },
+    {
+      "path": "/auth/sign-up",
+      "title": "Make yourself at home",
+      "group": "auth"
+    },
+    {
+      "path": "/auth/forgot-password",
+      "title": "Find your way back",
+      "group": "auth"
+    },
+    {
+      "path": "/auth/reset-password",
+      "title": "A fresh start",
+      "group": "auth"
+    },
+    {
+      "path": "/auth/verify-email",
+      "title": "Verify your email",
+      "group": "auth"
+    },
+    {
+      "path": "/auth/two-factor",
+      "title": "One more check",
+      "group": "auth"
+    },
+    {
+      "path": "/account/profile",
+      "title": "Your profile",
+      "group": "account"
+    },
+    {
+      "path": "/account/security",
+      "title": "Sign-in & security",
+      "group": "account"
+    },
+    {
+      "path": "/account/sessions",
+      "title": "Your sessions",
+      "group": "account"
+    },
+    {
+      "path": "/account/notifications",
+      "title": "Notifications",
+      "group": "account"
+    },
+    {
+      "path": "/account/billing",
+      "title": "Plan & billing",
+      "group": "account"
+    },
+    {
+      "path": "/account/data",
+      "title": "Your data",
+      "group": "account"
+    },
+    {
+      "path": "/legal/privacy",
+      "title": "Privacy",
+      "group": "legal"
+    },
+    {
+      "path": "/legal/terms",
+      "title": "Terms of use",
+      "group": "legal"
+    },
+    {
+      "path": "/legal/cookies",
+      "title": "Cookies & storage",
+      "group": "legal"
+    },
+    {
+      "path": "/legal/acceptable-use",
+      "title": "Acceptable use",
+      "group": "legal"
+    },
+    {
+      "path": "/security",
+      "title": "Built with care",
+      "group": "public"
+    },
+    {
+      "path": "/help",
+      "title": "A little guidance",
+      "group": "public"
+    },
+    {
+      "path": "/docs",
+      "title": "Make it yours",
+      "group": "public"
+    },
+    {
+      "path": "/status",
+      "title": "Service status",
+      "group": "public"
+    },
+    {
+      "path": "/404",
+      "title": "A little off the path",
+      "group": "error"
+    },
+    {
+      "path": "/architecture",
+      "title": "Architecture",
+      "group": "business"
+    },
+    {
+      "path": "/databases",
+      "title": "Databases",
+      "group": "business"
+    },
+    {
+      "path": "/deployments",
+      "title": "Deployments",
+      "group": "business"
+    },
+    {
+      "path": "/domains",
+      "title": "Domains",
+      "group": "business"
+    },
+    {
+      "path": "/logs",
+      "title": "Logs",
+      "group": "business"
+    },
+    {
+      "path": "/services",
+      "title": "Services",
+      "group": "business"
+    },
+    {
+      "path": "/settings",
+      "title": "Settings",
+      "group": "business"
+    },
+    {
+      "path": "/variables",
+      "title": "Variables",
+      "group": "business"
+    }
+  ],
+  "demoDefault": true,
+  "accountAdapter": "packages/ui/src/account-adapter.ts",
+  "backend": "dflow-v1",
+  "capabilities": {
+    "metadata": true,
+    "openGraph": true,
+    "prerenderedVite": true,
+    "authPages": true,
+    "accountPages": true,
+    "publicPolicies": true,
+    "livePayments": false
+  }
+}

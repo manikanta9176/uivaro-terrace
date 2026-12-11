@@ -1,5 +1,5 @@
-import type {Metadata} from 'next';
 import type {ReactNode} from 'react';
+import {nextMetadata,schema} from '../../../packages/ui/src/metadata';
 import './globals.css';
-export const metadata:Metadata={title:'Uivaro Terrace',description:'An original, responsive terrace interface by Uivaro.'};
-export default function Layout({children}:{children:ReactNode}){return <html lang="en"><body>{children}</body></html>}
+export const metadata=nextMetadata();
+export default function Layout({children}:{children:ReactNode}){return <html lang="en"><body><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema()).replaceAll('<','\\u003c')}}/>{children}</body></html>}

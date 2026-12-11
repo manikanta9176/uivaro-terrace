@@ -1,5 +1,7 @@
 "use client";
 import {
+  createContext,
+  useContext,
   useEffect,
   useRef,
   useState,
@@ -116,13 +118,22 @@ export function Icon({
     </svg>
   );
 }
+export const RouteContext = createContext("home");
+export function routeHref(route: string) {
+  const base =
+    typeof window !== "undefined"
+      ? location.pathname.match(/^\/previews\/[^/]+/)?.[0] || ""
+      : "";
+  return base + (route === "home" || !route ? "/" : "/" + route);
+}
 export function useRoute() {
-  const [route, setRoute] = useState("home");
+  const initialRoute = useContext(RouteContext);
+  const [route, setRoute] = useState(initialRoute);
   useEffect(() => {
     const update = () => {
       if (location.hash && !location.hash.startsWith("#/")) return;
       try {
-        setRoute(decodeURIComponent(location.hash.slice(2)) || "home");
+        setRoute(decodeURIComponent(location.hash.slice(2)) || initialRoute);
       } catch {
         setRoute("home");
       }
@@ -131,7 +142,7 @@ export function useRoute() {
     update();
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
-  }, []);
+  }, [initialRoute]);
   return route;
 }
 export function useSaved<T>(

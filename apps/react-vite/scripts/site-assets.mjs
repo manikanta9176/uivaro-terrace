@@ -1,0 +1,11 @@
+import fs from 'node:fs/promises';import path from 'node:path';
+const ui=path.resolve('../../packages/ui/src');
+const site=JSON.parse(await fs.readFile(path.join(ui,'site.config.json'),'utf8'));
+const manifest=JSON.parse(await fs.readFile('public/route-catalog.json','utf8'));
+const routes=manifest.routes.filter(r=>['home','legal','public'].includes(r.group)||(r.group==='business'&&site.backend!=='dflow'&&site.id!=='console'&&!['/account','/checkout','/workspace'].includes(r.path)));
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;');
+await fs.writeFile('public/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>`<url><loc>${esc(new URL(r.path,site.url).href)}</loc></url>`).join('')+'</urlset>');
+await fs.writeFile('public/robots.txt',`User-agent: *\nAllow: /\nDisallow: /account/\nDisallow: /auth/\nDisallow: /api/\nSitemap: ${site.url}/sitemap.xml\n`);
+const llms=`# ${site.name}\n\n> ${site.description}\n\nMode: ${site.demoOnly?'public demo; no real account or infrastructure operations':'operator-configured; follow server authorization'}\n\n- [Documentation](${site.url}/docs)\n- [Route catalog](${site.url}/route-catalog.json)\n- [Privacy](${site.url}/legal/privacy)\n- [Source](${site.repository})\n\nStart with AGENTS.md and template.manifest.json. Never place credentials in public configuration.\n`;
+await fs.writeFile('public/llms.txt',llms);await fs.writeFile('public/llms-full.txt',llms+'\n## Routes\n'+manifest.routes.map(r=>`- ${r.path}: ${r.title}`).join('\n'));
+await fs.writeFile('public/.well-known/security.txt',`Contact: ${site.repository}/security\nExpires: 2027-12-10T00:00:00Z\nPreferred-Languages: en\nCanonical: ${site.url}/.well-known/security.txt\nPolicy: ${site.url}/security\n`);

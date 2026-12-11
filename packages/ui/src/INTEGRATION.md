@@ -2,6 +2,8 @@
 
 ## Server configuration
 
+Public demonstrations are locked by default at both the UI and server. On your own connected installation, set `demoOnly: false` in `packages/ui/src/site.config.json` and `UIVARO_DEMO_ONLY=false` on the server. Keep both locks enabled on public previews.
+
 Copy `.env.example` to `.env` locally. Set `DFLOW_API_URL` to your own backend (local default `http://127.0.0.1:8080`), set `UIVARO_SESSION_SECRET` to at least 32 random characters, and set `UIVARO_PUBLIC_ORIGIN` to the exact browser origin for production. Use HTTPS outside localhost. Never put credentials in `VITE_*` or `NEXT_PUBLIC_*` variables. No lab or production host is preconfigured.
 
 `npm run dev` starts a bridge on 127.0.0.1:8788 and Vite on its usual port. Next.js serves the same bridge through App Router handlers. Vercel uses the Node function under `api/`. In demo mode the UI makes no backend requests until Connect workspace is opened.
@@ -37,5 +39,7 @@ Environment mutations are staged. Deploy submits the observed revision; 409 conf
 Passwords pass only to the configured API during sign-in; tokens are held in an encrypted HttpOnly cookie with a seven-day maximum browser lifetime. The upstream decides actual session validity. A 401 on an API read/write triggers one shared browser refresh request and one retry. Sign-out revokes the refresh family when reachable and clears the local cookie. Cookies are host-only; sibling demo domains do not share them.
 
 Origin checks apply to every mutation, including sign-in. Production origins must be exact. Keep the session encryption secret stable across replicas and separate per installation. Changing it signs users out. Do not expose this bridge as an unrestricted proxy.
+
+See PRODUCTION.md for clean routes, account pages, metadata and the additional account adapter endpoints.
 
 This release uses fixture-based contract tests. Test with a dedicated local/staging account before connecting a production workspace. Do not point a local development process at a shared lab backend by default.

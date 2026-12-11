@@ -5,3 +5,5 @@ export const GET=bridge;
 export const POST=bridge;
 export const PUT=bridge;
 export const DELETE=bridge;
+
+export const PATCH=bridge;

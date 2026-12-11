@@ -39,7 +39,10 @@ export function useInfrastructure() {
   const epoch = useRef(0);
   const project = overview.projects.find((p) => p.id === projectId);
   const environment = project?.environments.find((e) => e.id === environmentId);
-  const { canWrite, canManageResources, canDeploy } = permissions(identity.role, identity.stage_only);
+  const { canWrite, canManageResources, canDeploy } = permissions(
+    identity.role,
+    identity.stage_only,
+  );
   const loadAccount = useCallback(async (signal?: AbortSignal) => {
     let who = await api<Identity>("/v1/whoami", { signal });
     const spaces = await allPages<Workspace>("/v1/workspaces", signal);
@@ -202,7 +205,12 @@ export function useInfrastructure() {
       | "project",
     values: Record<string, unknown> = {},
   ) {
-    if (!canWrite || (["project", "app", "database", "domain"].includes(kind) && !canManageResources) || (kind === "deploy" && !canDeploy))
+    if (
+      !canWrite ||
+      (["project", "app", "database", "domain"].includes(kind) &&
+        !canManageResources) ||
+      (kind === "deploy" && !canDeploy)
+    )
       throw new Error("Your role does not allow this action.");
     if (!environmentId && kind !== "project")
       throw new Error("Choose an environment first.");
@@ -419,7 +427,12 @@ export function useInfrastructure() {
               capability: "provision",
               parameters: {
                 ...(values.provider !== "redis"
-                  ? { version: String(values.version), database: String(values.database || values.name).replaceAll("-", "_") }
+                  ? {
+                      version: String(values.version),
+                      database: String(
+                        values.database || values.name,
+                      ).replaceAll("-", "_"),
+                    }
                   : {}),
                 storage: String(values.storage || "20Gi"),
               },
