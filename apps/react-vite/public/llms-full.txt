@@ -42,3 +42,4 @@ Start with AGENTS.md and template.manifest.json. Never place credentials in publ
 - /services: Services
 - /settings: Settings
 - /variables: Variables
+- /components: Component reference

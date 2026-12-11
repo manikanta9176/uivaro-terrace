@@ -1,4 +1,5 @@
 export const pages = [
+  {path:"/components", title:"Component reference", description:"Explore the editable components in this edition.", group:"public"},
   {
     path: "/auth/sign-in",
     title: "Welcome back",

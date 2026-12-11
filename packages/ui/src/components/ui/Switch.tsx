@@ -1,0 +1,1 @@
+export function Switch({label,checked,onChange,disabled}:{label:string,checked:boolean,onChange:(value:boolean)=>void,disabled?:boolean}){return <label><input type="checkbox" role="switch" checked={checked} onChange={e=>onChange(e.target.checked)} disabled={disabled}/> {label}</label>}

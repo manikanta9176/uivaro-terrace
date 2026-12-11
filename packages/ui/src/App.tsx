@@ -8,6 +8,7 @@ import {
   type ReactNode,
   type MouseEvent,
 } from "react";
+import Reference from "./Reference";
 import OriginalTemplate from "./Template";
 import ProductionPages, { UtilityLinks } from "./ProductionPages";
 import {
@@ -148,7 +149,7 @@ export default function App({
   return (
     <Boundary>
       <div onClick={navigate}>
-        {business ? (
+        {path === "/components" ? <Reference base={mountBase}/> : business ? (
           <RouteContext.Provider value={path === "/" ? "home" : path.slice(1)}>
             <Template
               assetBase={assetBase || `${mountBase}/uivaro/${site.id}`}

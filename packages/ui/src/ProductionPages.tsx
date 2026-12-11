@@ -190,6 +190,7 @@ export function UtilityLinks({ base = "" }: { base?: string }) {
         ["/auth/sign-in", "Sign in"],
         ["/account/profile", "Account"],
         ["/account/security", "Security"],
+        ["/components","Components"],
         ["/help", "Help"],
         ["/legal/privacy", "Privacy"],
         ["/legal/terms", "Terms"],
