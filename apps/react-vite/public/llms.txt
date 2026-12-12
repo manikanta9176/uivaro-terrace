@@ -1,6 +1,6 @@
 # Terrace
 
-> Terrace is a complete, responsive Uivaro UI template with account, authentication, security and policy pages. Available for Next.js and React + Vite.
+> A warm, spacious application and database dashboard with staged deployment review and a dflow API adapter.
 
 Mode: public demo; no real account or infrastructure operations
 

@@ -1,4 +1,5 @@
 "use client";
+import { Choice } from "./components/ui/Choice";
 import { useState, useEffect, type FormEvent } from "react";
 import { useSaved } from "./shared";
 import { pages, pageInfo } from "./routes";
@@ -920,7 +921,7 @@ export default function ProductionPages({
                         )}
                         <label className="pd-field">
                           Preferred appearance
-                          <select
+                          <Choice
                             name="theme"
                             defaultValue={
                               person?.preferences?.theme || "system"
@@ -929,7 +930,7 @@ export default function ProductionPages({
                             <option value="system">System</option>
                             <option value="light">Light</option>
                             <option value="dark">Dark</option>
-                          </select>
+                          </Choice>
                           <small>
                             Saved as an account preference; each template
                             retains its designed palette.

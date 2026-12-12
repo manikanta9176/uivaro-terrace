@@ -1,4 +1,5 @@
 "use client";
+import { Choice } from "./components/ui/Choice";
 import { routeHref } from "./shared";
 import { site } from "./site.config";
 import { useState, useEffect, useRef } from "react";
@@ -277,10 +278,10 @@ export default function Infrastructure({
             <span className="in-avatar">A</span>
             <label>
               <span>Workspace</span>
-              <select
+              <Choice
                 aria-label="Workspace"
                 value={data.identity.workspace_id}
-                onChange={(e) => void data.switchWorkspace(e.target.value)}
+                onValueChange={(value) => void data.switchWorkspace(value)}
                 disabled={data.busy}
               >
                 {data.workspaces.map((w) => (
@@ -288,7 +289,7 @@ export default function Infrastructure({
                     {w.name}
                   </option>
                 ))}
-              </select>
+              </Choice>
             </label>
           </div>
           <button
@@ -378,11 +379,11 @@ export default function Infrastructure({
               <span className="in-breadcrumb-mark">
                 <Glyph name="layers" size={16} />
               </span>
-              <select
+              <Choice
                 aria-label="Project"
                 value={data.projectId}
                 disabled={data.loading || data.busy}
-                onChange={(e) => data.selectProject(e.target.value)}
+                onValueChange={(value) => data.selectProject(value)}
               >
                 {data.overview.projects.map((p) => (
                   <option value={p.id} key={p.id}>
@@ -392,15 +393,15 @@ export default function Infrastructure({
                 {!data.overview.projects.length && (
                   <option value="">No projects</option>
                 )}
-              </select>
+              </Choice>
               <span>/</span>
               <label className="in-environment">
                 <i />
-                <select
+                <Choice
                   aria-label="Environment"
                   value={data.environmentId}
                   disabled={data.loading || data.busy}
-                  onChange={(e) => data.setEnvironmentId(e.target.value)}
+                  onValueChange={(value) => data.setEnvironmentId(value)}
                 >
                   {data.project?.environments.map((e) => (
                     <option key={e.id} value={e.id}>
@@ -410,7 +411,7 @@ export default function Infrastructure({
                   {!data.project?.environments.length && (
                     <option value="">No environments</option>
                   )}
-                </select>
+                </Choice>
               </label>
             </div>
             <div className="in-topbar-actions">
@@ -941,17 +942,17 @@ export default function Infrastructure({
                     <div className="in-toolbar in-log-toolbar">
                       <label>
                         <span className="in-sr-only">Application logs</span>
-                        <select
+                        <Choice
                           aria-label="Application logs"
                           value={logApp}
-                          onChange={(e) => setLogApp(e.target.value)}
+                          onValueChange={(value) => setLogApp(value)}
                         >
                           {data.canvas.applications.map((a) => (
                             <option key={a.id} value={a.id}>
                               {a.name}
                             </option>
                           ))}
-                        </select>
+                        </Choice>
                       </label>
                       <label className="in-search">
                         <Glyph name="search" size={16} />
@@ -963,16 +964,16 @@ export default function Infrastructure({
                           onChange={(e) => setLogQuery(e.target.value)}
                         />
                       </label>
-                      <select
+                      <Choice
                         aria-label="Log level"
                         value={logLevel}
-                        onChange={(e) => setLogLevel(e.target.value)}
+                        onValueChange={(value) => setLogLevel(value)}
                       >
                         <option value="">All levels</option>
                         {["info", "warn", "error", "debug"].map((l) => (
                           <option key={l}>{l}</option>
                         ))}
-                      </select>
+                      </Choice>
                       <button
                         className={`in-secondary ${logLive ? "selected" : ""}`}
                         aria-pressed={logLive}
@@ -1490,16 +1491,16 @@ export default function Infrastructure({
                 <>
                   <label>
                     Engine
-                    <select
+                    <Choice
                       name="provider"
                       value={databaseProvider}
-                      onChange={(e) => setDatabaseProvider(e.target.value)}
+                      onValueChange={(value) => setDatabaseProvider(value)}
                     >
                       <option value="postgresql">PostgreSQL</option>
                       <option value="mysql">MySQL</option>
                       <option value="redis">Redis</option>
                       <option value="mongodb">MongoDB</option>
-                    </select>
+                    </Choice>
                   </label>
                   {databaseProvider !== "redis" && (
                     <label>
@@ -1515,7 +1516,7 @@ export default function Infrastructure({
                   {databaseProvider !== "redis" && (
                     <label>
                       Version
-                      <select name="version" key={databaseProvider}>
+                      <Choice name="version" key={databaseProvider}>
                         {(databaseProvider === "postgresql"
                           ? ["18", "17", "16"]
                           : databaseProvider === "mysql"
@@ -1524,17 +1525,17 @@ export default function Infrastructure({
                         ).map((v) => (
                           <option key={v}>{v}</option>
                         ))}
-                      </select>
+                      </Choice>
                     </label>
                   )}
                   <label>
                     Storage
-                    <select name="storage">
+                    <Choice name="storage">
                       <option>20Gi</option>
                       <option>5Gi</option>
                       <option>50Gi</option>
                       <option>100Gi</option>
-                    </select>
+                    </Choice>
                   </label>
                 </>
               )}
@@ -1574,13 +1575,13 @@ export default function Infrastructure({
                 <>
                   <label>
                     Application
-                    <select name="app_id">
+                    <Choice name="app_id">
                       {data.canvas.applications.map((a) => (
                         <option key={a.id} value={a.id}>
                           {a.name}
                         </option>
                       ))}
-                    </select>
+                    </Choice>
                   </label>
                   <label>
                     Hostname

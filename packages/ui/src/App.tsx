@@ -84,7 +84,7 @@ export default function App({
     };
   }, [mountBase]);
   useEffect(() => {
-    const m = metadata(path);
+    const m = metadata(path, mountBase ? location.origin + mountBase : site.url);
     document.title = m.title;
     const tags: Record<string, string> = {
       description: m.description,
@@ -92,6 +92,10 @@ export default function App({
       "og:title": m.title,
       "og:description": m.description,
       "og:url": m.canonical,
+      "og:image": m.image,
+      "twitter:title": m.title,
+      "twitter:description": m.description,
+      "twitter:image": m.image,
     };
     for (const [name, value] of Object.entries(tags)) {
       const tag = document.querySelector(
@@ -102,7 +106,7 @@ export default function App({
     document
       .querySelector("link[rel=canonical]")
       ?.setAttribute("href", m.canonical);
-  }, [path]);
+  }, [path, mountBase]);
   function navigate(event: MouseEvent<HTMLDivElement>) {
     if (
       event.defaultPrevented ||

@@ -2,7 +2,7 @@
   "id": "terrace",
   "name": "Terrace",
   "tagline": "Room for your next idea",
-  "description": "Terrace is a complete, responsive Uivaro UI template with account, authentication, security and policy pages. Available for Next.js and React + Vite.",
+  "description": "A warm, spacious application and database dashboard with staged deployment review and a dflow API adapter.",
   "url": "https://terrace.manikanta.net",
   "repository": "https://github.com/manikanta9176/uivaro-terrace",
   "supportUrl": "https://github.com/manikanta9176/uivaro-terrace/issues",

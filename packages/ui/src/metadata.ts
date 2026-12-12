@@ -1,7 +1,7 @@
 import { site } from "./site.config";
 import { pageInfo, publicPages, pages } from "./routes";
 export { pages, publicPages };
-export function metadata(path = "/") {
+export function metadata(path = "/", siteUrl = site.url) {
   const info = pageInfo(path);
   const title = info
     ? `${info.title} | ${site.name}`
@@ -14,8 +14,8 @@ export function metadata(path = "/") {
           site.id === "console" ||
           ["/account", "/checkout", "/workspace"].includes(path)))
     : path !== "/";
-  const canonical = new URL(path, site.url).href;
-  const image = new URL("/og.png", site.url).href;
+  const canonical = new URL(path.slice(1), siteUrl.replace(/\/$/, "") + "/").href;
+  const image = new URL("og.png", siteUrl.replace(/\/$/, "") + "/").href;
   return { title, description, canonical, image, index: !privatePage };
 }
 export function nextMetadata(path = "/") {
