@@ -1,5 +1,9 @@
 # Changes
 
+## 0.5.0
+
+Adds composable website, workspace and pricing sections, menu actions, accordion and form states. Embedded previews signal when controls are ready.
+
 ## 0.4.0
 
 Adds themed selectors, keyboard navigation, searchable commands, drawers, sortable tables, pagination, file fields and feedback states. Social metadata now follows nested preview routes.

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { SectionGallery } from "./SectionGallery";
 import { Patterns } from "./components/ui/Patterns";
 import { pages } from "./routes";
 import { site } from "./site.config";
@@ -21,7 +22,7 @@ export default function Reference({ base = "" }: { base?: string }) {
     [saved, setSaved] = useState(false);
   return (
     <main
-      className="reference"
+      className="reference" data-design={site.id}
       style={{ backgroundColor: site.theme.background }}
     >
       <div className="reference-body">
@@ -35,6 +36,7 @@ export default function Reference({ base = "" }: { base?: string }) {
           base={base}
           items={["/", ...pages.map((page) => page.path)]}
         />
+        <SectionGallery base={base} />
         <Panel title="Actions">
           <div className="ref-row">
             <Button onClick={() => setOpen(true)}>Open dialog</Button>

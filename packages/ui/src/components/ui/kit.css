@@ -300,7 +300,7 @@
   max-width: 15rem;
 }
 .ux-kit input[type="radio"],
-.reference input[type="checkbox"],
+.reference input[type="checkbox"]:not([role="switch"]),
 .pd-root input[type="checkbox"] {
   appearance: none;
   display: inline-grid;
@@ -318,7 +318,7 @@
   border-radius: 50%;
 }
 .ux-kit input[type="radio"]:checked::after,
-.reference input[type="checkbox"]:checked::after,
+.reference input[type="checkbox"]:not([role="switch"]):checked::after,
 .pd-root input[type="checkbox"]:checked::after {
   content: "";
   width: 0.55em;
@@ -343,9 +343,7 @@
   justify-content: end;
   background: var(--ux-tint, #deebfd);
 }
-.reference-body {
-  --ux-radius: 0.55rem;
-}
+
 .reference .ux-kit a {
   color: inherit;
 }
@@ -361,7 +359,7 @@
 
 /* Shared control shapes inherit the page palette, including dark editions. */
 .ux-radio input[type="radio"],
-.reference input[type="checkbox"],
+.reference input[type="checkbox"]:not([role="switch"]),
 .in-form .in-checkbox input[type="checkbox"] {
   appearance: none;
   box-sizing: border-box;
@@ -388,12 +386,12 @@
   border-radius: 50%;
   background: var(--ux-accent);
 }
-.reference input[type="checkbox"]:checked,
+.reference input[type="checkbox"]:not([role="switch"]):checked,
 .in-form .in-checkbox input[type="checkbox"]:checked {
   background: var(--ux-ink);
   border-color: var(--ux-ink);
 }
-.reference input[type="checkbox"]:checked::after,
+.reference input[type="checkbox"]:not([role="switch"]):checked::after,
 .in-form .in-checkbox input[type="checkbox"]:checked::after {
   content: "";
   width: 0.52rem;
@@ -404,8 +402,22 @@
 }
 @media (forced-colors: active) {
   .ux-radio input[type="radio"],
-  .reference input[type="checkbox"],
+  .reference input[type="checkbox"]:not([role="switch"]),
   .in-form .in-checkbox input[type="checkbox"] {
     appearance: auto;
   }
 }
+
+.reference input[role="switch"]{appearance:none;display:inline-grid;align-items:center;vertical-align:middle;box-sizing:border-box;height:1.25rem;border:1px solid var(--ux-border);color:var(--ux-ink);cursor:pointer}
+.reference input[type="checkbox"][role="switch"]:checked{background:var(--ux-ink);color:var(--ux-surface)}
+.reference[data-design="folio"] h1,.reference[data-design="storefront"] h1,.reference[data-design="terrace"] h1,.reference[data-design="marginpress"] h1,.reference[data-design="nightdial"] h1{font-family:Georgia,serif;font-weight:400}
+.reference:is([data-design="nodus"],[data-design="beacon"],[data-design="switchyard"]) .ux-tabs{font:500 .9rem/1.45 ui-monospace,monospace}
+.reference:is([data-design="foldclub"],[data-design="studio"]) .ux-card{box-shadow:3px 3px var(--ux-ink);border-color:var(--ux-ink)}
+.reference :is(.ref-field,.ux-form-fields,form){min-width:0}
+.reference .ref-field :is(input,textarea){min-width:0;box-sizing:border-box;width:100%}
+.reference .ux-choice .ux-trigger{width:100%}
+
+.reference .ux-sections pre:focus-visible{outline-offset:2px}
+.reference .ux-kit :where(h2,h3){line-height:1.2}
+.reference :is(button,a,summary){touch-action:manipulation}
+@media (max-width: 360px){.reference{padding:.75rem}.reference .reference-body{padding:.85rem}.reference h1{font-size:1.65rem}.ux-kit{padding:.8rem}.ux-tabs button{padding:.5rem}}

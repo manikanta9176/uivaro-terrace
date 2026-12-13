@@ -76,6 +76,9 @@ export default function App({
       setPath(current.replace(/\/$/, "") || "/");
     };
     update();
+    if (mountBase && window.parent !== window) {
+      window.parent.postMessage({type: "uivaro:ready", template: site.id}, location.origin);
+    }
     window.addEventListener("popstate", update);
     window.addEventListener("hashchange", update);
     return () => {

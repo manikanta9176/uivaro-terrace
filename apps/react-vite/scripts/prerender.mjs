@@ -21,3 +21,15 @@ if (siteUrl !== site.url) {
   await fs.writeFile(target,(await fs.readFile(target,"utf8")).replaceAll(site.url,siteUrl));
  }
 }
+
+// Install an embedded preview from its own URL and use that design's icons.
+if (base) {
+  const manifestPath = path.join(dist, 'site.webmanifest');
+  const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
+  manifest.start_url = base + '/';
+  manifest.scope = base + '/';
+  for (const icon of manifest.icons) {
+    if (icon.src.startsWith('/') && !icon.src.startsWith('//')) icon.src = base + icon.src;
+  }
+  await fs.writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+}
